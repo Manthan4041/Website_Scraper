@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sydney Events - Discover What's Happening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎉 Sydney Events</h1>
+            <p class="subtitle">Discover the best events happening in Sydney, Australia</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="stats-bar" id="stats-bar" style="display: none;">
+            <div class="stat-item">
+                <div class="stat-number" id="total-events">0</div>
+                <div class="stat-label">Total Events</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="this-week">0</div>
+                <div class="stat-label">This Week</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="sources">0</div>
+                <div class="stat-label">Sources</div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading events...</p>
+        </div>
+
+        <div id="events-container" class="events-grid"></div>
+
+        <div id="no-events" class="no-events" style="display: none;">
+            <p>No events found at the moment. Check back soon!</p>
+        </div>
+    </main>
+
+    <!-- Email Modal -->
+    <div id="emailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Get Your Tickets</h2>
+            <p>Enter your email to continue to the event page</p>
+            <form id="emailForm">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="optIn" name="opt_in" checked>
+                        <span>I agree to receive updates about events in Sydney</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Continue to Event</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sydney Events. Events are automatically updated every 6 hours.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
